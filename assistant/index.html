@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="sky-page-build" content="be0ad1a4f3f57253a92875e898ee87037ca43ef87a2552be192f1dd9eb69ec88"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: https://sky-signal-consult.alsimbaevkarim.chatgpt.site; worker-src 'self' blob:; frame-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'"><script src="/sky-signal/runtime/client.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f1">
+  <title>Sky · Помощник SkyNet</title>
+  <link rel="stylesheet" href="/sky-signal/static/styles.css">
+  <script src="/sky-signal/static/app.js" defer></script>
+  <script src="/sky-signal/static/photo.js" defer></script>
+  <script src="/sky-signal/static/voice.js" defer></script>
+<link rel="icon" href="/sky-signal/favicon.ico"></head>
+<body>
+  <a href="#main" class="skip-link">К содержанию</a>
+  <header class="site-header">
+    <div class="shell head-inner">
+      <a href="/sky-signal/" class="brand" aria-label="Sky, помощник SkyNet">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Sky<span class="brand-dot">.</span></span>
+      </a>
+      <span class="brand-note">Консультант<br><b>SkyNet</b></span>
+      <nav class="top-nav" aria-label="Разделы">
+        <a id="nav-chat" href="/sky-signal/assistant/">Подбор</a>
+        <a id="nav-status" href="/sky-signal/status">Мои обращения</a>
+        <a id="nav-orders" href="/sky-signal/operator">Очередь оператора</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="customer" hidden>
+      <div class="page-title">
+        <div>
+          <h1>Подбор домашнего интернета</h1>
+          <p>Тариф для вашего дома и проверка роутера в одном диалоге.</p>
+        </div>
+        <button id="reset" type="button" class="text-action" title="Начать новый подбор"><span aria-hidden="true">↺</span> Начать заново</button>
+      </div>
+      <div class="workspace">
+        <section class="chat-card panel" aria-labelledby="chat-heading">
+          <header class="chat-head">
+            <div class="chat-identity">
+              <span class="mini-cap">Консультант SkyNet</span>
+              <h2 id="chat-heading">Чат с помощником Sky</h2>
+              <span class="chat-status"><i></i> <span id="mode">Загрузка…</span></span>
+            </div>
+            <div class="mascot-frame"><img src="/sky-signal/static/sky.webp" alt="Sky, белый роутер с зелёными антеннами" class="mascot"></div>
+          </header>
+          <div class="chat-content">
+            <div id="messages" class="messages" aria-label="Сообщения" role="log" aria-live="polite" aria-relevant="additions">
+              <div id="startup-welcome" class="bubble"><span class="sender">Sky</span>Здравствуйте! Помогу проверить дом, подобрать тариф и узнать, подойдёт ли ваш роутер. О чём хотите спросить?</div>
+            </div>
+            <div id="reply-audio" class="reply-audio" hidden>
+              <button id="listen-reply" type="button" class="text-action" aria-describedby="reply-audio-status">Прослушать ответ</button>
+              <span id="reply-audio-status" role="status"></span>
+            </div>
+            <div id="product-context" hidden></div>
+            <section id="step-panel" class="step-panel" aria-label="Варианты ответа">
+              <p id="startup-note" role="status" class="helper">Можно написать вопрос, пока открывается чат.</p>
+              <div id="startup-actions" hidden>
+                <button type="button" id="retry-start" class="chip">Попробовать снова</button>
+                <a href="/sky-signal/site/internet/tarify/" target="_blank" rel="noopener">Открыть тарифы</a>
+              </div>
+            </section>
+          </div>
+          <div class="message-controls">
+            <details id="photo-details" class="photo-wrap">
+              <summary><span class="camera-mark" aria-hidden="true"></span> Прочитать наклейку роутера</summary>
+              <div id="router-photo"></div>
+            </details>
+            <form id="chat-form">
+              <label class="sr-only" for="message-input">Сообщение помощнику</label>
+              <textarea name="message" id="message-input" maxlength="600" rows="1" placeholder="Напишите свой вопрос…"></textarea>
+              <button id="send" type="submit" class="send" aria-label="Отправить сообщение"><span aria-hidden="true">↑</span></button>
+            </form>
+            <div class="chat-footer">
+              <details class="demo-details"><summary>Демо · используйте вымышленные данные</summary><p>Скай может передать облачной модели слова из словаря консультации. Фото, адрес дома и заявка обрабатываются на вашем устройстве. Не вводите имя или телефон.</p></details>
+              <button type="button" id="operator-help" class="footer-link" data-write>Оператор</button>
+            </div>
+          </div>
+        </section>
+        <aside id="summary-card" class="summary panel" aria-labelledby="summary-heading">
+          <div class="summary-head"><span class="sheet-glyph" aria-hidden="true"></span><h2 id="summary-heading">Ваш подбор</h2></div>
+          <div id="summary-content" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="operator" class="operator" hidden>
+      <div class="page-title">
+        <div><h1 id="inbox-heading">Очередь оператора</h1><p id="inbox-caption">Подтверждённые учебные обращения из этого браузера.</p></div>
+        <button id="refresh-orders" type="button" class="text-action"><span aria-hidden="true">↻</span> Обновить</button>
+      </div>
+      <section id="metrics" class="metrics panel" aria-labelledby="metrics-title" hidden>
+        <div><h2 id="metrics-title">Воронка стенда</h2><p id="metrics-note" class="helper">Учебные сессии.</p><a href="/sky-signal/quality" class="text-action">Как проверяли консультанта</a></div>
+        <dl id="metrics-values" class="metric-grid"></dl>
+      </section>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+    <noscript><p>Для работы консультанта включите JavaScript в браузере.</p></noscript>
+  </main>
+</body>
+</html>
