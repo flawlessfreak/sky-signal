@@ -1,6 +1,6 @@
 "use strict";
 
-const version = "8ea74ad8df5a0493b13ac6d08a5d0bcb4f9bb99daa1c477e4eee9be7dc58b317";
+const version = "8d8097cba8ea65e573bfd810de0393c5d14e79f2286a66d857450b1ff22ef99c";
 const manifestURL = "/sky-signal/runtime/offline-manifest.json";
 const prefix = "sky:offline:/sky-signal:bundle:";
 const metadataCache = "sky:offline:/sky-signal:state";
